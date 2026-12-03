@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS campaigns (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(255) NOT NULL,
+    channel VARCHAR(100) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'draft',
+    budget NUMERIC(12,2) DEFAULT 0,
+    spend NUMERIC(12,2) DEFAULT 0,
+    roi NUMERIC(12,2) DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
